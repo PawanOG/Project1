@@ -1,5 +1,11 @@
 # backend/main.py
 
+import sys
+import os
+
+# Add parent directory to path for imports
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from fastapi import FastAPI, UploadFile, File
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
@@ -8,7 +14,7 @@ from typing import List
 # Import all feature modules
 from backend.features import (
     weather, agri_advisor, location_info, mandi_prices, 
-    disease_detection, govt_schemes, tts, chatbot, productivity_booster # <-- NEW IMPORT
+    disease_detection, govt_schemes, tts, chatbot, productivity_booster, crop_info
 )
 
 app = FastAPI()
@@ -102,3 +108,39 @@ async def handle_chat(chat_request: ChatRequest):
         history=history_dicts,
         language=chat_request.language
     )
+
+# --- NEW: Crop Information Endpoints ---
+@app.get("/api/v1/crop_info/{crop_name}")
+def get_crop_details(crop_name: str):
+    """Get detailed information about a specific crop."""
+    return crop_info.get_crop_info(crop_name)
+
+@app.get("/api/v1/all_crops")
+def get_all_crops_list():
+    """Get list of all crops in database."""
+    return crop_info.get_all_crops()
+
+@app.get("/api/v1/crops_by_season")
+def search_by_season(season: str = "Kharif"):
+    """Search crops by season (Kharif, Rabi, Zaid, Year Round)."""
+    return crop_info.search_crops_by_season(season)
+
+@app.get("/api/v1/crops_by_state")
+def search_by_state(state: str = "Rajasthan"):
+    """Search crops suitable for a specific state."""
+    return crop_info.search_crops_by_state(state)
+
+@app.get("/api/v1/compare_crops")
+def compare_crops(crop1: str, crop2: str):
+    """Compare two crops side by side."""
+    return crop_info.get_crop_comparison(crop1, crop2)
+
+@app.get("/api/v1/farm_holdings")
+def get_farm_holdings_info():
+    """Get information about farm holding categories and land use patterns."""
+    return crop_info.get_farm_holdings_info()
+
+@app.get("/api/v1/mandi_info")
+def get_mandi_details(state: str = None):
+    """Get mandi information by state or all states."""
+    return crop_info.get_mandi_info(state)

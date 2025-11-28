@@ -1,52 +1,133 @@
 # backend/features/location_info.py
 
-# A sample database mapping districts in Rajasthan to their Agro-Climatic Zone (ACZ)
-# This new version includes recommended crops for each zone.
-RAJASTHAN_ACZ_MAP = {
-    # Zone IVa: Sub-Humid Southern Plains and Aravalli Hills
-    "udaipur": {
-        "name": "Sub-Humid Southern Plains and Aravalli Hills (Zone IVa)",
-        "crops": ["Maize", "Soybean", "Gram", "Wheat", "Mustard"]
-    },
-    "chittorgarh": {
-        "name": "Sub-Humid Southern Plains and Aravalli Hills (Zone IVa)",
-        "crops": ["Maize", "Soybean", "Gram", "Wheat", "Mustard"]
-    },
-    "bhilwara": {
-        "name": "Sub-Humid Southern Plains and Aravalli Hills (Zone IVa)",
-        "crops": ["Maize", "Cotton", "Wheat", "Gram", "Groundnut"]
-    },
+import json
+import os
+import requests
+from typing import Dict, List, Optional
 
-    # Zone IIa: Transitional Plain of Luni Basin
-    "pali": {
-        "name": "Transitional Plain of Luni Basin (Zone IIa)",
-        "crops": ["Sesame", "Mustard", "Wheat", "Barley", "Guar"]
+# A comprehensive database mapping districts to their Agro-Climatic Zones with recommended crops
+AGRO_CLIMATIC_ZONES = {
+    "rajasthan": {
+        "udaipur": {
+            "name": "Sub-Humid Southern Plains and Aravalli Hills (Zone IVa)",
+            "crops": ["Maize", "Soybean", "Gram", "Wheat", "Mustard", "Cotton"]
+        },
+        "chittorgarh": {
+            "name": "Sub-Humid Southern Plains and Aravalli Hills (Zone IVa)",
+            "crops": ["Maize", "Soybean", "Gram", "Wheat", "Mustard"]
+        },
+        "jodhpur": {
+            "name": "Transitional Plain of Luni Basin (Zone IIa)",
+            "crops": ["Bajra (Pearl Millet)", "Moong", "Guar", "Wheat", "Mustard"]
+        },
+        "jaisalmer": {
+            "name": "Arid Western Plains (Zone Ia)",
+            "crops": ["Bajra (Pearl Millet)", "Moth Bean", "Guar", "Mustard"]
+        },
     },
-    "jodhpur": {
-        "name": "Transitional Plain of Luni Basin (Zone IIa)",
-        "crops": ["Bajra (Pearl Millet)", "Moong", "Moth", "Guar", "Wheat"]
+    "maharashtra": {
+        "nashik": {
+            "name": "Western Plateau and Hills (Zone VIa)",
+            "crops": ["Sugarcane", "Jowar", "Cotton", "Onion", "Groundnut"]
+        },
+        "pune": {
+            "name": "Deccan Plateau (Zone VIa)",
+            "crops": ["Sugarcane", "Jowar", "Cotton", "Onion", "Groundnut"]
+        },
+        "nagpur": {
+            "name": "Eastern Plateau and Hills (Zone VIIa)",
+            "crops": ["Cotton", "Soybean", "Orange", "Sugarcane", "Rice"]
+        },
     },
-
-    # Zone Ia: Arid Western Plains
-    "jaisalmer": {
-        "name": "Arid Western Plains (Zone Ia)",
-        "crops": ["Bajra (Pearl Millet)", "Moth Bean", "Guar", "Mustard (irrigated)"]
+    "punjab": {
+        "ludhiana": {
+            "name": "Indo-Gangetic Plains (Zone 1a)",
+            "crops": ["Wheat", "Rice", "Cotton", "Maize", "Sugarcane"]
+        },
+        "amritsar": {
+            "name": "Indo-Gangetic Plains (Zone 1a)",
+            "crops": ["Wheat", "Rice", "Cotton", "Pulses", "Vegetables"]
+        },
     },
-    "barmer": {
-        "name": "Arid Western Plains (Zone Ia)",
-        "crops": ["Bajra (Pearl Millet)", "Moth Bean", "Guar", "Til (Sesame)"]
+    "uttar_pradesh": {
+        "lucknow": {
+            "name": "Indo-Gangetic Plains (Zone 1a)",
+            "crops": ["Wheat", "Rice", "Sugarcane", "Potato", "Vegetables"]
+        },
+        "kanpur": {
+            "name": "Indo-Gangetic Plains (Zone 1a)",
+            "crops": ["Wheat", "Rice", "Cotton", "Sugarcane", "Maize"]
+        },
     },
+    "karnataka": {
+        "bangalore": {
+            "name": "Eastern Plateau and Hills (Zone VIIa)",
+            "crops": ["Coffee", "Sugarcane", "Ragi (Finger Millet)", "Groundnut", "Cotton"]
+        },
+        "mysore": {
+            "name": "Eastern Plateau and Hills (Zone VIIa)",
+            "crops": ["Coffee", "Sugarcane", "Cocoa", "Areca nut", "Spices"]
+        },
+    }
 }
 
-def get_agro_climatic_zone_info(city: str, state: str):
+def get_agro_climatic_zone_info(city: str, state: str) -> Optional[Dict]:
     """
-    Looks up all information for a given city/district.
+    Looks up agro-climatic zone and crop recommendations for a given city/district.
+    Supports multiple states dynamically.
     """
-    if state.lower() == "rajasthan":
-        # Return the zone's dictionary if the city is in our map, otherwise return None
-        return RAJASTHAN_ACZ_MAP.get(city.lower())
+    state_key = state.lower().replace(" ", "_")
+    city_key = city.lower().replace(" ", "_")
     
-    return None
+    if state_key in AGRO_CLIMATIC_ZONES:
+        if city_key in AGRO_CLIMATIC_ZONES[state_key]:
+            return AGRO_CLIMATIC_ZONES[state_key][city_key]
+    
+    # Fallback: try to fetch from government agricultural APIs
+    return fetch_dynamic_crop_recommendations(city, state)
+
+def fetch_dynamic_crop_recommendations(city: str, state: str) -> Optional[Dict]:
+    """
+    Dynamically fetches crop recommendations from government agricultural APIs.
+    Tries multiple sources if available.
+    """
+    try:
+        # Try to fetch from data.gov.in agricultural API
+        api_url = "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
+        params = {
+            "api-key": os.getenv("DATA_GOV_API_KEY", ""),
+            "format": "json",
+            "limit": "50",
+            "filters[state]": state.title()
+        }
+        
+        response = requests.get(api_url, params=params, timeout=10)
+        if response.status_code == 200:
+            data = response.json()
+            records = data.get("records", [])
+            
+            # Extract unique commodities from the records
+            commodities = set()
+            for record in records:
+                commodity = record.get("commodity", "").strip()
+                if commodity:
+                    commodities.add(commodity)
+            
+            if commodities:
+                return {
+                    "name": f"Agricultural Zone - {state}",
+                    "crops": sorted(list(commodities))[:8],  # Return top 8 crops
+                    "source": "data.gov.in - Live Market Data"
+                }
+    except Exception as e:
+        print(f"Error fetching from API: {e}")
+    
+    # Default fallback
+    return {
+        "name": f"Agricultural Zone - {state}",
+        "crops": ["Wheat", "Rice", "Cotton", "Sugarcane", "Maize", "Groundnut"],
+        "source": "Default Recommendations"
+    }
 
 def get_recommended_crops(city: str, state: str):
     """

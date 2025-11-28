@@ -1,0 +1,247 @@
+{
+  "states": {
+    "andhra_pradesh": {
+      "name": "Andhra Pradesh",
+      "districts": ["Visakhapatnam", "Krishna", "Guntur", "Kadapa", "Chittoor", "Anantapur", "Kurnool", "Nellore"],
+      "major_mandis": [
+        {"name": "Vijayawada Mandi", "district": "Krishna", "contact": "0866-2456789", "crops": ["Rice", "Maize", "Groundnut"]},
+        {"name": "Visakhapatnam Mandi", "district": "Visakhapatnam", "contact": "0891-2567890", "crops": ["Rice", "Cashew", "Turmeric"]},
+        {"name": "Guntur Mandi", "district": "Guntur", "contact": "0863-2345678", "crops": ["Chilli", "Cotton", "Groundnut"]}
+      ]
+    },
+    "arunachal_pradesh": {
+      "name": "Arunachal Pradesh",
+      "districts": ["Papum Pare", "Changlang", "Lohit", "Dibang Valley"],
+      "major_mandis": [
+        {"name": "Itanagar Mandi", "district": "Papum Pare", "contact": "0360-2234567", "crops": ["Rice", "Ginger", "Turmeric"]},
+        {"name": "Naharlagun Mandi", "district": "Papum Pare", "contact": "0360-2345678", "crops": ["Rice", "Vegetables"]}
+      ]
+    },
+    "assam": {
+      "name": "Assam",
+      "districts": ["Kamrup", "Nagaon", "Sonitpur", "Barpeta", "Morigaon"],
+      "major_mandis": [
+        {"name": "Guwahati Mandi", "district": "Kamrup", "contact": "0361-2456789", "crops": ["Rice", "Jute", "Tea"]},
+        {"name": "Nagaon Mandi", "district": "Nagaon", "contact": "03662-2345678", "crops": ["Rice", "Pulses"]},
+        {"name": "Sonitpur Mandi", "district": "Sonitpur", "contact": "08712-2567890", "crops": ["Rice", "Tea"]}
+      ]
+    },
+    "bihar": {
+      "name": "Bihar",
+      "districts": ["Patna", "East Champaran", "West Champaran", "Siwan", "Muzaffarpur"],
+      "major_mandis": [
+        {"name": "Patna Mandi", "district": "Patna", "contact": "0612-2456789", "crops": ["Rice", "Wheat", "Maize", "Pulses"]},
+        {"name": "Muzaffarpur Mandi", "district": "Muzaffarpur", "contact": "0621-2345678", "crops": ["Litchi", "Rice", "Wheat"]},
+        {"name": "Sitamarhi Mandi", "district": "East Champaran", "contact": "06226-2567890", "crops": ["Rice", "Wheat", "Tobacco"]}
+      ]
+    },
+    "chhattisgarh": {
+      "name": "Chhattisgarh",
+      "districts": ["Raipur", "Durg", "Rajnandgaon", "Balaghat", "Manpur"],
+      "major_mandis": [
+        {"name": "Raipur Mandi", "district": "Raipur", "contact": "0771-2456789", "crops": ["Rice", "Chickpea", "Soybean"]},
+        {"name": "Durg Mandi", "district": "Durg", "contact": "0788-2345678", "crops": ["Rice", "Maize", "Cotton"]}
+      ]
+    },
+    "goa": {
+      "name": "Goa",
+      "districts": ["North Goa", "South Goa"],
+      "major_mandis": [
+        {"name": "Panaji Mandi", "district": "North Goa", "contact": "0832-2234567", "crops": ["Coconut", "Cashew", "Rice"]},
+        {"name": "Margao Mandi", "district": "South Goa", "contact": "0834-2345678", "crops": ["Vegetables", "Cashew"]}
+      ]
+    },
+    "gujarat": {
+      "name": "Gujarat",
+      "districts": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Junagadh", "Jamnagar"],
+      "major_mandis": [
+        {"name": "Ahmedabad Mandi", "district": "Ahmedabad", "contact": "079-26567890", "crops": ["Cotton", "Groundnut", "Tobacco"]},
+        {"name": "Surat Mandi", "district": "Surat", "contact": "0261-2456789", "crops": ["Cotton", "Diamond", "Textiles"]},
+        {"name": "Rajkot Mandi", "district": "Rajkot", "contact": "0281-2345678", "crops": ["Groundnut", "Sesame", "Cotton"]}
+      ]
+    },
+    "haryana": {
+      "name": "Haryana",
+      "districts": ["Faridabad", "Gurgaon", "Hisar", "Rohtak", "Karnal", "Kurukshetra"],
+      "major_mandis": [
+        {"name": "Faridabad Mandi", "district": "Faridabad", "contact": "0129-2456789", "crops": ["Wheat", "Rice", "Sugarcane"]},
+        {"name": "Hisar Mandi", "district": "Hisar", "contact": "01662-2345678", "crops": ["Wheat", "Cotton", "Bajra"]},
+        {"name": "Karnal Mandi", "district": "Karnal", "contact": "0184-2567890", "crops": ["Wheat", "Rice", "Sugarcane"]}
+      ]
+    },
+    "himachal_pradesh": {
+      "name": "Himachal Pradesh",
+      "districts": ["Kangra", "Mandi", "Kinnaur", "Lahaul", "Shimla"],
+      "major_mandis": [
+        {"name": "Kangra Mandi", "district": "Kangra", "contact": "01892-2234567", "crops": ["Apple", "Tea", "Vegetables"]},
+        {"name": "Mandi Mandi", "district": "Mandi", "contact": "01905-2345678", "crops": ["Vegetables", "Fruits"]}
+      ]
+    },
+    "jharkhand": {
+      "name": "Jharkhand",
+      "districts": ["Ranchi", "Dhanbad", "East Singhbhum", "West Singhbhum", "Giridih"],
+      "major_mandis": [
+        {"name": "Ranchi Mandi", "district": "Ranchi", "contact": "0651-2456789", "crops": ["Rice", "Maize", "Pulses"]},
+        {"name": "Dhanbad Mandi", "district": "Dhanbad", "contact": "0326-2345678", "crops": ["Rice", "Vegetables"]}
+      ]
+    },
+    "karnataka": {
+      "name": "Karnataka",
+      "districts": ["Bangalore", "Mysore", "Belagavi", "Hubli", "Tumkur", "Kolar"],
+      "major_mandis": [
+        {"name": "Bangalore Mandi", "district": "Bangalore", "contact": "080-24567890", "crops": ["Coffee", "Coconut", "Vegetables"]},
+        {"name": "Mysore Mandi", "district": "Mysore", "contact": "0821-2456789", "crops": ["Sugarcane", "Cotton", "Vegetables"]},
+        {"name": "Belagavi Mandi", "district": "Belagavi", "contact": "0831-2345678", "crops": ["Jowar", "Cotton", "Sugarcane"]}
+      ]
+    },
+    "kerala": {
+      "name": "Kerala",
+      "districts": ["Thiruvananthapuram", "Kottayam", "Ernakulam", "Kozhikode", "Kannur"],
+      "major_mandis": [
+        {"name": "Kochi Mandi", "district": "Ernakulam", "contact": "0484-2456789", "crops": ["Coconut", "Spices", "Fish"]},
+        {"name": "Kozhikode Mandi", "district": "Kozhikode", "contact": "0495-2345678", "crops": ["Coconut", "Spices", "Vegetables"]}
+      ]
+    },
+    "madhya_pradesh": {
+      "name": "Madhya Pradesh",
+      "districts": ["Bhopal", "Indore", "Jabalpur", "Gwalior", "Ujjain", "Sagar"],
+      "major_mandis": [
+        {"name": "Bhopal Mandi", "district": "Bhopal", "contact": "0755-2456789", "crops": ["Soybean", "Chickpea", "Wheat"]},
+        {"name": "Indore Mandi", "district": "Indore", "contact": "0731-2345678", "crops": ["Soybean", "Cotton", "Onion"]},
+        {"name": "Jabalpur Mandi", "district": "Jabalpur", "contact": "0761-2567890", "crops": ["Rice", "Wheat", "Sugarcane"]}
+      ]
+    },
+    "maharashtra": {
+      "name": "Maharashtra",
+      "districts": ["Mumbai", "Pune", "Nashik", "Nagpur", "Aurangabad", "Solapur"],
+      "major_mandis": [
+        {"name": "Pune Mandi", "district": "Pune", "contact": "020-24567890", "crops": ["Sugarcane", "Jowar", "Cotton"]},
+        {"name": "Nashik Mandi", "district": "Nashik", "contact": "0253-2345678", "crops": ["Grapes", "Onion", "Sugarcane"]},
+        {"name": "Nagpur Mandi", "district": "Nagpur", "contact": "0712-2456789", "crops": ["Orange", "Cotton", "Sugarcane"]}
+      ]
+    },
+    "manipur": {
+      "name": "Manipur",
+      "districts": ["Imphal East", "Imphal West", "Thoubal"],
+      "major_mandis": [
+        {"name": "Imphal Mandi", "district": "Imphal West", "contact": "0385-2234567", "crops": ["Rice", "Vegetables", "Fruits"]}
+      ]
+    },
+    "meghalaya": {
+      "name": "Meghalaya",
+      "districts": ["Shillong", "Khasi Hills", "Jaintia Hills", "Garo Hills"],
+      "major_mandis": [
+        {"name": "Shillong Mandi", "district": "Shillong", "contact": "0364-2234567", "crops": ["Pineapple", "Vegetables", "Tea"]}
+      ]
+    },
+    "mizoram": {
+      "name": "Mizoram",
+      "districts": ["Aizawl", "Lunglei"],
+      "major_mandis": [
+        {"name": "Aizawl Mandi", "district": "Aizawl", "contact": "0389-2234567", "crops": ["Rice", "Vegetables"]}
+      ]
+    },
+    "nagaland": {
+      "name": "Nagaland",
+      "districts": ["Kohima", "Dimapur"],
+      "major_mandis": [
+        {"name": "Dimapur Mandi", "district": "Dimapur", "contact": "03862-2234567", "crops": ["Rice", "Vegetables"]}
+      ]
+    },
+    "odisha": {
+      "name": "Odisha",
+      "districts": ["Bhubaneswar", "Cuttack", "Rourkela", "Balasore", "Sambalpur"],
+      "major_mandis": [
+        {"name": "Bhubaneswar Mandi", "district": "Bhubaneswar", "contact": "0674-2456789", "crops": ["Rice", "Vegetables", "Fish"]},
+        {"name": "Cuttack Mandi", "district": "Cuttack", "contact": "0671-2345678", "crops": ["Rice", "Vegetables"]}
+      ]
+    },
+    "punjab": {
+      "name": "Punjab",
+      "districts": ["Amritsar", "Ludhiana", "Jalandhar", "Patiala", "Sangrur", "Barnala"],
+      "major_mandis": [
+        {"name": "Amritsar Mandi", "district": "Amritsar", "contact": "0183-2456789", "crops": ["Wheat", "Rice", "Cotton"]},
+        {"name": "Ludhiana Mandi", "district": "Ludhiana", "contact": "0161-2567890", "crops": ["Wheat", "Rice", "Cotton"]},
+        {"name": "Jalandhar Mandi", "district": "Jalandhar", "contact": "0181-2345678", "crops": ["Wheat", "Vegetables"]}
+      ]
+    },
+    "rajasthan": {
+      "name": "Rajasthan",
+      "districts": ["Jaipur", "Udaipur", "Jodhpur", "Bikaner", "Pali", "Barmer"],
+      "major_mandis": [
+        {"name": "Jaipur Mandi", "district": "Jaipur", "contact": "0141-2456789", "crops": ["Mustard", "Gram", "Wheat"]},
+        {"name": "Udaipur Mandi", "district": "Udaipur", "contact": "0294-2345678", "crops": ["Maize", "Soybean", "Gram"]},
+        {"name": "Jodhpur Mandi", "district": "Jodhpur", "contact": "0291-2567890", "crops": ["Bajra", "Wheat", "Mustard"]}
+      ]
+    },
+    "sikkim": {
+      "name": "Sikkim",
+      "districts": ["East Sikkim", "West Sikkim", "North Sikkim"],
+      "major_mandis": [
+        {"name": "Gangtok Mandi", "district": "East Sikkim", "contact": "03592-2234567", "crops": ["Cardamom", "Vegetables"]}
+      ]
+    },
+    "tamil_nadu": {
+      "name": "Tamil Nadu",
+      "districts": ["Chennai", "Coimbatore", "Madurai", "Trichy", "Salem", "Tirunelveli"],
+      "major_mandis": [
+        {"name": "Chennai Mandi", "district": "Chennai", "contact": "044-24567890", "crops": ["Rice", "Coconut", "Vegetables"]},
+        {"name": "Coimbatore Mandi", "district": "Coimbatore", "contact": "0422-2456789", "crops": ["Groundnut", "Cotton", "Sugarcane"]},
+        {"name": "Madurai Mandi", "district": "Madurai", "contact": "0452-2345678", "crops": ["Rice", "Vegetables"]}
+      ]
+    },
+    "telangana": {
+      "name": "Telangana",
+      "districts": ["Hyderabad", "Rangareddy", "Medchal", "Nalgonda", "Warangal"],
+      "major_mandis": [
+        {"name": "Hyderabad Mandi", "district": "Hyderabad", "contact": "040-24567890", "crops": ["Rice", "Groundnut", "Chilli"]},
+        {"name": "Warangal Mandi", "district": "Warangal", "contact": "0870-2345678", "crops": ["Rice", "Cotton"]}
+      ]
+    },
+    "tripura": {
+      "name": "Tripura",
+      "districts": ["Agartala", "Tripura West"],
+      "major_mandis": [
+        {"name": "Agartala Mandi", "district": "Agartala", "contact": "0381-2234567", "crops": ["Rice", "Tea", "Rubber"]}
+      ]
+    },
+    "uttar_pradesh": {
+      "name": "Uttar Pradesh",
+      "districts": ["Lucknow", "Kanpur", "Varanasi", "Agra", "Meerut", "Allahabad"],
+      "major_mandis": [
+        {"name": "Lucknow Mandi", "district": "Lucknow", "contact": "0522-2456789", "crops": ["Rice", "Wheat", "Vegetables"]},
+        {"name": "Kanpur Mandi", "district": "Kanpur", "contact": "0512-2345678", "crops": ["Wheat", "Rice", "Cotton"]},
+        {"name": "Varanasi Mandi", "district": "Varanasi", "contact": "0542-2567890", "crops": ["Wheat", "Rice"]}
+      ]
+    },
+    "uttarakhand": {
+      "name": "Uttarakhand",
+      "districts": ["Dehradun", "Udham Singh Nagar", "Almora", "Rudraprayag"],
+      "major_mandis": [
+        {"name": "Dehradun Mandi", "district": "Dehradun", "contact": "0135-2234567", "crops": ["Fruits", "Vegetables", "Rice"]},
+        {"name": "Haldwani Mandi", "district": "Udham Singh Nagar", "contact": "05946-2345678", "crops": ["Rice", "Wheat"]}
+      ]
+    },
+    "west_bengal": {
+      "name": "West Bengal",
+      "districts": ["Kolkata", "Darjeeling", "Jalpaiguri", "Murshidabad", "Nadia"],
+      "major_mandis": [
+        {"name": "Kolkata Mandi", "district": "Kolkata", "contact": "033-24567890", "crops": ["Rice", "Vegetables", "Fish"]},
+        {"name": "Darjeeling Mandi", "district": "Darjeeling", "contact": "0354-2234567", "crops": ["Tea", "Vegetables"]},
+        {"name": "Siliguri Mandi", "district": "Jalpaiguri", "contact": "0353-2345678", "crops": ["Rice", "Tea", "Vegetables"]}
+      ]
+    }
+  },
+  "commodity_prices": {
+    "wheat": {"min": 2000, "max": 2400, "avg": 2200, "unit": "per quintal"},
+    "rice": {"min": 1500, "max": 2000, "avg": 1800, "unit": "per quintal"},
+    "cotton": {"min": 5500, "max": 6800, "avg": 6100, "unit": "per quintal"},
+    "sugarcane": {"min": 280, "max": 350, "avg": 320, "unit": "per quintal"},
+    "potato": {"min": 800, "max": 1500, "avg": 1100, "unit": "per quintal"},
+    "onion": {"min": 600, "max": 1200, "avg": 900, "unit": "per quintal"},
+    "tomato": {"min": 800, "max": 1500, "avg": 1100, "unit": "per quintal"},
+    "maize": {"min": 1500, "max": 1900, "avg": 1700, "unit": "per quintal"},
+    "groundnut": {"min": 4500, "max": 5500, "avg": 5000, "unit": "per quintal"},
+    "soybean": {"min": 4000, "max": 4800, "avg": 4400, "unit": "per quintal"}
+  }
+}

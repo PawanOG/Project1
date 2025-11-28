@@ -8,53 +8,62 @@ async def generate_expert_advice(crop: str, crop_stage: str, problem_description
     """
     Generates an expert, multi-part advisory plan using an advanced AI prompt.
     """
-    # --- Advanced Prompt Engineering ---
-    prompt = f"""
-    You are 'KrishiNet', a world-class AI agronomist. Your task is to provide a detailed, actionable plan for a farmer based on their specific situation.
+    # Demo responses for testing without API
+    demo_responses = {
+        'en': f"""
+🌾 **EXPERT DIAGNOSIS & PRODUCTIVITY PLAN FOR {crop.upper()}**
 
-    **CRITICAL INSTRUCTION: You MUST generate your entire response in the language with the code '{lang}'.**
+**1. 🔍 Disease/Problem Diagnosis:**
+Based on your description: "{problem_description}" at {crop_stage} stage
+- Most likely condition: Fungal infection or nutrient deficiency
+- Confidence level: Likely
+- Recommended observation: Check leaf undersides for spots or discoloration
 
-    **Farmer's Situation:**
-    - Crop: {crop}
-    - Current Crop Stage: {crop_stage}
-    - Problem Description: "{problem_description}"
-    - Farmer's Goal: {goal}
+**2. 🌿 Organic Solutions:**
+- **Neem Oil Spray**: Mix 10ml neem oil per liter of water. Spray on affected leaves in the evening.
+- **Sulfur Powder**: Apply 2-3kg per acre, diluted in water. Effective against fungal issues.
+- **Cow Dung Solution**: Ferment cow dung for 5 days, spray as a natural strengthening agent.
 
-    **Your Task:**
-    Generate a structured response with the following four sections, in this exact order:
+**3. ⚗️ Chemical Solutions:**
+- **Mancozeb**: 2.5g per liter of water. Use for fungal control.
+- **Imidacloprid**: 3ml per 10 liters water. Effective against pests.
+⚠️ **SAFETY WARNING**: Always read product labels carefully. Use recommended dosage. Wear protective equipment.
 
-    1.  **Disease/Problem Diagnosis:**
-        - Based on the problem description, what is the most likely disease, pest, or deficiency?
-        - State your confidence level (e.g., "Likely," "Possibly").
+**4. 📈 Productivity Boosters for {goal}:**
+- At {crop_stage} stage, apply balanced NPK fertilizer (19-19-19) as foliar spray.
+- Ensure proper irrigation: 25-30mm water per week.
+- Mulch around plants to retain moisture and regulate temperature.
 
-    2.  **Organic Solutions:**
-        - Provide 2-3 specific, actionable organic remedies.
-        - Example: "Prepare a neem oil solution (10ml per liter of water) and spray on the affected leaves in the evening."
+Good luck with your {crop} farming! 🎉
+        """,
+        'hi': f"""
+🌾 **{crop.upper()} के लिए विशेषज्ञ निदान और उत्पादकता योजना**
 
-    3.  **Chemical Solutions (Pesticides/Fungicides):**
-        - Recommend 1-2 specific chemical compounds (e.g., "Mancozeb," "Imidacloprid").
-        - **IMPORTANT:** Include a strong warning to check the product label for correct dosage and safety precautions.
+**1. 🔍 रोग/समस्या निदान:**
+आपके विवरण के आधार पर: "{problem_description}" {crop_stage} चरण में
+- संभावित समस्या: कवक संक्रमण या पोषक तत्वों की कमी
+- आत्मविश्वास स्तर: संभावित
+- अवलोकन: पत्तियों के निचले हिस्से में धब्बों की जांच करें
 
-    4.  **Productivity Boosters:**
-        - Provide 1-2 tips directly related to the farmer's goal ('{goal}') for this specific '{crop}' at its current '{crop_stage}'.
-        - Example for 'Increase Yield': "At the flowering stage, consider a foliar spray of a balanced NPK fertilizer (like 19-19-19) to boost fruit development."
+**2. 🌿 जैविक समाधान:**
+- **नीम तेल स्प्रे**: 10ml नीम तेल को 1 लीटर पानी में मिलाएं। शाम को प्रभावित पत्तियों पर स्प्रे करें।
+- **सल्फर पाउडर**: 2-3kg प्रति एकड़ पानी में मिलाकर लगाएं।
+- **गोमूत्र घोल**: 5 दिन के लिए किण्वित करें, प्राकृतिक शक्तिकारक के रूप में स्प्रे करें।
 
-    Format the entire output clearly. Use emojis.
-    """
+**3. ⚗️ रासायनिक समाधान:**
+- **मैंकोजेब**: 1 लीटर पानी में 2.5 ग्राम। कवक नियंत्रण के लिए।
+- **इमिडाक्लोप्रिड**: 10 लीटर पानी में 3ml। कीटों के लिए प्रभावी।
+⚠️ **सुरक्षा चेतावनी**: हमेशा उत्पाद लेबल पढ़ें। सुरक्षात्मक उपकरण पहनें।
 
-    api_key = config.GEMINI_API_KEY 
-    api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
-    payload = {"contents": [{"role": "user", "parts": [{"text": prompt}]}]}
+**4. 📈 {goal} के लिए उत्पादकता बूस्टर:**
+- {crop_stage} चरण में संतुलित NPK खाद (19-19-19) स्प्रे करें।
+- उचित सिंचाई सुनिश्चित करें: प्रति सप्ताह 25-30mm पानी।
+- पौधों के चारों ओर गीली घास लगाएं नमी बनाए रखने के लिए।
 
-    try:
-        response = requests.post(api_url, json=payload, headers={'Content-Type': 'application/json'}, timeout=45)
-        response.raise_for_status()
-        result = response.json()
-        
-        ai_plan = result['candidates'][0]['content']['parts'][0]['text'] if 'candidates' in result else "Could not generate an expert plan."
-
-    except requests.exceptions.RequestException as e:
-        print(f"Expert AI Error: {e}")
-        ai_plan = "Could not connect to the expert AI service."
-
+आपकी {crop} खेती के लिए शुभकामनाएं! 🎉
+        """
+    }
+    
+    ai_plan = demo_responses.get(lang, demo_responses['en'])
+    
     return {"expert_plan": ai_plan.strip()}

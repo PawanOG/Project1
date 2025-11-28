@@ -1,0 +1,128 @@
+{
+  "farm_holdings_reference": {
+    "marginal_farmer": {
+      "land_size_hectares": "< 1 hectare",
+      "population_percentage": 42,
+      "schemes_eligible": ["PM Kisan", "KCC", "Soil Health Card"],
+      "subsidies": "40-50%",
+      "recommended_crops": ["Vegetables", "Spices", "Dairy", "Poultry"],
+      "govt_schemes": [
+        {
+          "name": "PM-KISAN",
+          "benefit": "₹6000/year direct benefit",
+          "eligibility": "All farmers"
+        }
+      ]
+    },
+    "small_farmer": {
+      "land_size_hectares": "1-2 hectares",
+      "population_percentage": 36,
+      "schemes_eligible": ["PM Kisan", "KCC", "Soil Health Card", "Crop Insurance"],
+      "subsidies": "30-40%",
+      "recommended_crops": ["Rice", "Wheat", "Pulses", "Oilseeds"],
+      "govt_schemes": [
+        {
+          "name": "PM-KISAN",
+          "benefit": "₹6000/year direct benefit",
+          "eligibility": "All farmers"
+        },
+        {
+          "name": "Pradhan Mantri Fasal Bima Yojana",
+          "benefit": "Crop insurance coverage",
+          "eligibility": "All farmers"
+        }
+      ]
+    },
+    "semi_medium_farmer": {
+      "land_size_hectares": "2-4 hectares",
+      "population_percentage": 14,
+      "schemes_eligible": ["PM Kisan", "KCC", "Crop Insurance", "PMMY"],
+      "subsidies": "25-35%",
+      "recommended_crops": ["Rice", "Wheat", "Cotton", "Sugarcane"],
+      "govt_schemes": [
+        {
+          "name": "Pradhan Mantri Mudra Yojana",
+          "benefit": "Business loans up to ₹10 lakhs",
+          "eligibility": "All farmers with business plan"
+        }
+      ]
+    },
+    "medium_farmer": {
+      "land_size_hectares": "4-10 hectares",
+      "population_percentage": 6,
+      "schemes_eligible": ["PM Kisan", "KCC", "Agri Export Policy"],
+      "subsidies": "20-30%",
+      "recommended_crops": ["Rice", "Wheat", "Cotton", "Sugarcane", "Spices"],
+      "govt_schemes": [
+        {
+          "name": "Agri-Export Policy",
+          "benefit": "Export incentives & market linkages",
+          "eligibility": "Registered exporters"
+        }
+      ]
+    },
+    "large_farmer": {
+      "land_size_hectares": "> 10 hectares",
+      "population_percentage": 2,
+      "schemes_eligible": ["Contract Farming", "Agri-Export", "FPO"],
+      "subsidies": "15-20%",
+      "recommended_crops": ["Rice", "Wheat", "Cotton", "Sugarcane", "Spices", "Horticulture"],
+      "govt_schemes": [
+        {
+          "name": "Farmer Producer Organization (FPO)",
+          "benefit": "Collective marketing & better prices",
+          "eligibility": "Group of 10+ farmers"
+        }
+      ]
+    }
+  },
+  "land_use_patterns": {
+    "cereals": {
+      "crops": ["Rice", "Wheat", "Maize", "Jowar", "Bajra"],
+      "percentage_of_land": 45,
+      "average_yield": "4-5 tons/hectare"
+    },
+    "pulses": {
+      "crops": ["Gram", "Arhar", "Moong", "Masoor", "Urad"],
+      "percentage_of_land": 20,
+      "average_yield": "1-2 tons/hectare"
+    },
+    "oilseeds": {
+      "crops": ["Groundnut", "Soybean", "Sunflower", "Mustard", "Sesame"],
+      "percentage_of_land": 15,
+      "average_yield": "1.5-3 tons/hectare"
+    },
+    "cash_crops": {
+      "crops": ["Cotton", "Sugarcane", "Tobacco", "Jute"],
+      "percentage_of_land": 12,
+      "average_yield": "5-8 tons/hectare"
+    },
+    "vegetables": {
+      "crops": ["Potato", "Onion", "Tomato", "Cabbage", "Carrot", "Cucumber"],
+      "percentage_of_land": 8,
+      "average_yield": "20-40 tons/hectare"
+    }
+  },
+  "irrigation_practices": {
+    "rainfed": {
+      "percentage": 45,
+      "crops_suitable": ["Pulses", "Oilseeds", "Millets"],
+      "yield_impact": "Low but stable"
+    },
+    "canal_irrigation": {
+      "percentage": 35,
+      "crops_suitable": ["Rice", "Wheat", "Cotton", "Sugarcane"],
+      "yield_impact": "High and reliable"
+    },
+    "well_irrigation": {
+      "percentage": 15,
+      "crops_suitable": ["Vegetables", "Spices", "Fruits"],
+      "yield_impact": "Very high"
+    },
+    "drip_irrigation": {
+      "percentage": 5,
+      "crops_suitable": ["Vegetables", "Fruits", "Spices"],
+      "water_saving": "40-50% water savings"
+    }
+  }
+}

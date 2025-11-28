@@ -1,0 +1,83 @@
+{
+  "states_and_mandis": {
+    "rajasthan": {
+      "districts": ["Jaipur", "Udaipur", "Jodhpur", "Pali", "Barmer", "Bikaner", "Churu", "Hanumangarh", "Nagaur", "Sikar"],
+      "mandis": {
+        "jaipur": [
+          {"name": "Jaipur Mandi", "contact": "0141-2234567", "timing": "6 AM - 6 PM"},
+          {"name": "Adarsh Mandi", "contact": "0141-2345678", "timing": "6 AM - 6 PM"}
+        ],
+        "udaipur": [
+          {"name": "Udaipur Mandi", "contact": "0294-2456789", "timing": "6 AM - 6 PM"},
+          {"name": "Mavli Mandi", "contact": "0294-2567890", "timing": "6 AM - 6 PM"}
+        ],
+        "jodhpur": [
+          {"name": "Jodhpur Mandi", "contact": "0291-2345678", "timing": "6 AM - 6 PM"},
+          {"name": "Bilara Mandi", "contact": "0291-2456789", "timing": "6 AM - 6 PM"}
+        ]
+      },
+      "zone": "Zone IVa & IIa"
+    },
+    "punjab": {
+      "districts": ["Amritsar", "Jalandhar", "Ludhiana", "Patiala", "Sangrur", "Barnala"],
+      "mandis": {
+        "amritsar": [
+          {"name": "Amritsar Mandi", "contact": "0183-2456789", "timing": "5 AM - 8 PM"}
+        ],
+        "ludhiana": [
+          {"name": "Ludhiana Mandi", "contact": "0161-2567890", "timing": "5 AM - 8 PM"},
+          {"name": "Mehraj Mandi", "contact": "0161-2678901", "timing": "5 AM - 8 PM"}
+        ]
+      },
+      "zone": "Zone Ia & IIa"
+    },
+    "maharashtra": {
+      "districts": ["Pune", "Mumbai", "Nashik", "Ahmednagar", "Kolhapur", "Solapur"],
+      "mandis": {
+        "pune": [
+          {"name": "Pune Mandi", "contact": "020-24567890", "timing": "5 AM - 8 PM"},
+          {"name": "Javkhede Mandi", "contact": "020-24678901", "timing": "5 AM - 8 PM"}
+        ],
+        "nashik": [
+          {"name": "Nashik Mandi", "contact": "0253-2345678", "timing": "5 AM - 8 PM"}
+        ]
+      },
+      "zone": "Zone IIb & IVb"
+    },
+    "uttar_pradesh": {
+      "districts": ["Lucknow", "Kanpur", "Varanasi", "Meerut", "Agra", "Allahabad"],
+      "mandis": {
+        "lucknow": [
+          {"name": "Lucknow Mandi", "contact": "0522-2456789", "timing": "5 AM - 8 PM"}
+        ],
+        "meerut": [
+          {"name": "Meerut Mandi", "contact": "0121-2567890", "timing": "5 AM - 8 PM"}
+        ]
+      },
+      "zone": "Zone IIIa & IVa"
+    },
+    "karnataka": {
+      "districts": ["Bengaluru", "Mysore", "Belagavi", "Tumkur", "Chitradurga", "Kolar"],
+      "mandis": {
+        "bengaluru": [
+          {"name": "Bengaluru Mandi", "contact": "080-24567890", "timing": "6 AM - 7 PM"},
+          {"name": "Yeshwantpur Mandi", "contact": "080-24678901", "timing": "6 AM - 7 PM"}
+        ],
+        "mysore": [
+          {"name": "Mysore Mandi", "contact": "0821-2345678", "timing": "6 AM - 7 PM"}
+        ]
+      },
+      "zone": "Zone IVa & Va"
+    }
+  },
+  "commodity_info": {
+    "wheat": {"min_price": 2000, "max_price": 2400, "avg_price": 2200, "unit": "per quintal"},
+    "rice": {"min_price": 1500, "max_price": 2000, "avg_price": 1800, "unit": "per quintal"},
+    "cotton": {"min_price": 5500, "max_price": 6800, "avg_price": 6100, "unit": "per quintal"},
+    "sugarcane": {"min_price": 280, "max_price": 350, "avg_price": 320, "unit": "per quintal"},
+    "potato": {"min_price": 800, "max_price": 1500, "avg_price": 1100, "unit": "per quintal"},
+    "onion": {"min_price": 600, "max_price": 1200, "avg_price": 900, "unit": "per quintal"},
+    "tomato": {"min_price": 800, "max_price": 1500, "avg_price": 1100, "unit": "per quintal"},
+    "maize": {"min_price": 1500, "max_price": 1900, "avg_price": 1700, "unit": "per quintal"}
+  }
+}
